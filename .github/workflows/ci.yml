@@ -41,7 +41,7 @@ jobs:
           python -c "
           import json, sys
           report = json.load(open('storage/ci_results.json'))
-          errored = report['volume']['tickets_errored']
+          errored = report['metrics']['volume']['tickets_errored']
           print(f'tickets_errored: {errored}')
           sys.exit(1 if errored else 0)
           "
