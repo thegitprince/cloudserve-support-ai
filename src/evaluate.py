@@ -120,7 +120,7 @@ def _result(ticket: dict[str, Any], state: dict[str, Any], elapsed: float) -> di
         "retrieved_doc_ids": [d["doc_id"] for d in state.get("retrieved_docs", [])],
         "cited_doc_ids": generation.get("cited_doc_ids", []),
         "draft_produced": bool(generation.get("can_answer", False)),
-        "guardrail_verdict": guardrail_result.get("verdict"),
+        "guardrail_verdict": guardrail_result.get("verdict", "fail") if guardrail_result else None,
         "guardrail_violation_categories": [v.get("category") for v in guardrail_result.get("violations", [])],
         "guardrail_unsupported_sentences_count": len(guardrail_result.get("unsupported_sentences", [])),
         "latency_seconds": round(elapsed, 4),
